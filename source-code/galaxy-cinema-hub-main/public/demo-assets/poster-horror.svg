@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="100%" height="100%">
+  <defs>
+    <radialGradient id="fog" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#35D6ED" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#111622" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0B0D14"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="#0B0D14"/>
+  <rect width="600" height="900" fill="url(#fog)"/>
+  <circle cx="300" cy="380" r="120" fill="#F04464" opacity="0.6" filter="blur(20px)"/>
+  <text x="300" y="690" font-family="'Sora', sans-serif" font-weight="900" font-size="44" fill="#FFF8F2" text-anchor="middle" letter-spacing="4">SHADOW REALM</text>
+  <text x="300" y="730" font-family="'Space Grotesk', sans-serif" font-size="15" fill="#F04464" text-anchor="middle" letter-spacing="4">NIGHTMARE BEGINS</text>
+  <text x="300" y="820" font-family="monospace" font-size="12" fill="#AAB1C0" text-anchor="middle" letter-spacing="5">RATED T18</text>
+</svg>

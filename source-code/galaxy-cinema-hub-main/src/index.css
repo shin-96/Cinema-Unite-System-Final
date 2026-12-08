@@ -1,0 +1,1159 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Galaxy Cinema Light Theme (Customer Semantic Tokens) */
+    --background: #FFF8F2;
+    --surface: #FFFFFF;
+    --surface-soft: #FFF1E8;
+    --surface-raised: #FFFFFF;
+    --selected-surface: #FFF1E8;
+    --card: #FFFFFF;
+    --card-foreground: #20232A;
+
+    --popover: #FFFFFF;
+    --popover-foreground: #20232A;
+
+    --foreground: #20232A;
+    --muted-foreground: #667085;
+
+    --border: #E9DCD2;
+    --input: #E9DCD2;
+    --ring: #F56A2A;
+
+    --primary: #F56A2A;
+    --primary-foreground: #FFFFFF;
+
+    --coral: #F56A2A;
+    --gold: #EFA72A;
+    --navy: #17243B;
+
+    --secondary: #FFF1E8;
+    --secondary-foreground: #20232A;
+
+    --muted: #FFF1E8;
+
+    --accent: #F56A2A;
+    --accent-foreground: #FFFFFF;
+
+    --destructive: #C94F5D;
+    --destructive-foreground: #FFFFFF;
+
+    --success: #348B6A;
+    --success-foreground: #FFFFFF;
+
+    --warning: #EFA72A;
+    --warning-foreground: #20232A;
+
+    --radius: 0.75rem;
+
+    /* Custom Cinema tokens */
+    --cinema-orange: #F56A2A;
+    --cinema-blue: #17243B;
+    --cinema-blue-light: #243452;
+    --cinema-gold: #EFA72A;
+    --cinema-silver: #A0AAB8;
+
+    /* Seat Colors */
+    --seat-available: #E9DCD2;
+    --seat-selected: #F56A2A;
+    --seat-held: #EFA72A;
+    --seat-sold: #D8CCC4;
+    --seat-vip: #7C3AED;
+    --seat-couple: #F56A2A;
+
+    /* Age Rating Colors */
+    --age-p: #348B6A;
+    --age-t13: #EFA72A;
+    --age-t16: #F56A2A;
+    --age-t18: #C94F5D;
+
+    --sidebar-background: #FAFAFB;
+    --sidebar-foreground: #172033;
+    --sidebar-primary: #F56A2A;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #FFF0E8;
+    --sidebar-accent-foreground: #F56A2A;
+    --sidebar-border: #E1E5EA;
+    --sidebar-ring: #F56A2A;
+
+    /* Internal Product Semantic Tokens (Unified Light Design System) */
+    --internal-bg: #F6F7F9;
+    --internal-surface: #FFFFFF;
+    --internal-surface-secondary: #F1F3F5;
+    --internal-sidebar: #FCFCFD;
+    --internal-topbar: #FFFFFF;
+    --internal-border: #E2E6EA;
+    --internal-border-strong: #D2D8DE;
+    --internal-text: #1F2937;
+    --internal-text-secondary: #667085;
+    --internal-text-muted: #98A2B3;
+    --internal-brand-orange: #F56A2A;
+    --internal-brand-orange-soft: #FFF1E8;
+    --internal-blue: #557AA3;
+    --internal-blue-soft: #EEF4FA;
+    --internal-green: #348B6A;
+    --internal-green-soft: #EAF6F1;
+    --internal-amber: #C58A32;
+    --internal-amber-soft: #FFF6E7;
+    --internal-red: #C95461;
+    --internal-red-soft: #FCEDEF;
+  }
+
+  .dark {
+    /* Galaxy Cinema Dark Theme (Deep, Visible Depth, Cinematic) */
+    --background: #0B0D14;
+    --surface: #111622;
+    --surface-raised: #171E2B;
+    --surface-soft: #171E2B;
+    --selected-surface: #1C2434;
+    --card: #131924;
+    --card-foreground: #FFF8F2;
+
+    --popover: #131924;
+    --popover-foreground: #FFF8F2;
+
+    --foreground: #FFF8F2;
+    --muted-foreground: #AAB1C0;
+
+    --border: #273044;
+    --input: #273044;
+    --ring: #FF6326;
+
+    --primary: #FF6326;
+    --primary-foreground: #FFFFFF;
+
+    --coral: #FF4E6A;
+    --gold: #FFC857;
+    --navy: #0B0D14;
+
+    --secondary: #171E2B;
+    --secondary-foreground: #FFF8F2;
+
+    --muted: #171E2B;
+
+    --accent: #FF6326;
+    --accent-foreground: #FFFFFF;
+
+    --destructive: #EF4444;
+    --destructive-foreground: #FFFFFF;
+
+    --success: #10B981;
+    --success-foreground: #FFFFFF;
+
+    --warning: #FFC857;
+    --warning-foreground: #0B0D14;
+
+    /* Custom Cinema tokens */
+    --cinema-orange: #FF6326;
+    --cinema-blue: #111622;
+    --cinema-blue-light: #171E2B;
+    --cinema-gold: #FFC857;
+    --cinema-silver: #AAB1C0;
+
+    /* Seat Colors */
+    --seat-available: #1E293B;
+    --seat-selected: #FF6326;
+    --seat-held: #FFC857;
+    --seat-sold: #475569;
+    --seat-vip: #8B5CF6;
+    --seat-couple: #FF4E6A;
+
+    /* Age Rating Colors */
+    --age-p: #10B981;
+    --age-t13: #FFC857;
+    --age-t16: #FF6326;
+    --age-t18: #EF4444;
+
+    --sidebar-background: #111622;
+    --sidebar-foreground: #FFF8F2;
+    --sidebar-primary: #FF6326;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #171E2B;
+    --sidebar-accent-foreground: #FFF8F2;
+    --sidebar-border: #273044;
+    --sidebar-ring: #FF6326;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scrollbar-gutter: stable;
+    overflow-y: scroll;
+  }
+
+  ::selection {
+    background-color: rgba(255, 101, 52, 0.25);
+    color: var(--foreground);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: "Be Vietnam Pro", sans-serif;
+    background-color: #FFF8F3;
+    background-image:
+      radial-gradient(at 15% 15%, rgba(255, 190, 147, 0.35) 0px, transparent 45%),
+      radial-gradient(at 85% 20%, rgba(255, 186, 207, 0.28) 0px, transparent 45%),
+      radial-gradient(at 50% 60%, rgba(255, 213, 183, 0.25) 0px, transparent 50%),
+      radial-gradient(at 20% 85%, rgba(255, 186, 207, 0.22) 0px, transparent 45%),
+      radial-gradient(at 80% 90%, rgba(255, 190, 147, 0.25) 0px, transparent 45%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  .dark body {
+    background-color: #0B0D14;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(255, 106, 26, 0.07) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(8, 20, 38, 0.6) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(8, 20, 38, 0.4) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Sora", sans-serif;
+    letter-spacing: normal;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Effect */
+  .glass {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20;
+  }
+
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-xl border border-white/10;
+  }
+
+  /* Glow Effects */
+  .glow-orange {
+    box-shadow:
+      0 0 20px hsl(var(--primary) / 0.4),
+      0 0 40px hsl(var(--primary) / 0.2);
+  }
+
+  .glow-success {
+    box-shadow:
+      0 0 20px hsl(var(--success) / 0.4),
+      0 0 40px hsl(var(--success) / 0.2);
+  }
+
+  /* Seat Styles - Luxury Cinema Ergonomics */
+  .seat {
+    @apply w-8 h-8 rounded-t-lg rounded-b-sm transition-all duration-200 cursor-pointer flex items-center justify-center font-mono text-[11px] font-medium relative select-none;
+  }
+
+  .seat-available {
+    @apply bg-white/[0.08] hover:bg-white/[0.18] border border-white/15 text-white/80 hover:border-white/35 hover:scale-105 hover:shadow-[0_0_8px_rgba(255,255,255,0.2)];
+  }
+
+  .seat-selected {
+    @apply bg-cinematic-orange border-cinematic-orange text-white font-bold scale-105 shadow-[0_0_16px_rgba(255,106,26,0.7)] ring-2 ring-cinematic-orange/50 z-10;
+  }
+
+  .seat-held {
+    @apply bg-amber-500/20 border border-amber-500/40 text-amber-300 animate-pulse cursor-not-allowed;
+  }
+
+  .seat-sold {
+    @apply bg-white/[0.03] border border-white/[0.05] text-white/20 cursor-not-allowed opacity-40;
+  }
+
+  .seat-maintenance {
+    @apply bg-neutral-800/40 border border-neutral-700/30 text-transparent cursor-not-allowed opacity-30;
+  }
+
+  .seat-vip {
+    @apply bg-amber-500/[0.15] border-amber-500/45 text-amber-300 hover:bg-amber-500/25 hover:border-amber-400/70 hover:scale-105 hover:shadow-[0_0_10px_rgba(245,158,11,0.35)];
+  }
+
+  .seat-couple {
+    @apply bg-rose-500/[0.15] border-rose-500/45 text-rose-300 hover:bg-rose-500/25 hover:border-rose-400/70 hover:scale-105 hover:shadow-[0_0_10px_rgba(244,63,94,0.35)];
+  }
+
+  .seat-couple-merged {
+    @apply w-[calc(2*1.5rem+0.125rem)] md:w-[calc(2*2rem+0.25rem)] h-6 md:h-8 rounded-t-xl rounded-b-sm;
+  }
+
+  /* Age Rating Badges */
+  .age-badge {
+    @apply px-2 py-0.5 rounded text-xs font-bold uppercase;
+  }
+
+  .age-p {
+    @apply bg-green-500 text-white;
+  }
+
+  .age-t13 {
+    @apply bg-yellow-500 text-black;
+  }
+
+  .age-t16 {
+    @apply bg-orange-500 text-white;
+  }
+
+  .age-t18 {
+    @apply bg-red-500 text-white;
+  }
+
+  /* Status Badges */
+  .status-badge {
+    @apply px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .status-success {
+    @apply bg-green-100 text-green-700;
+  }
+
+  .status-pending {
+    @apply bg-yellow-100 text-yellow-700;
+  }
+
+  .status-failed {
+    @apply bg-red-100 text-red-700;
+  }
+
+  .status-used {
+    @apply bg-gray-100 text-gray-600;
+  }
+
+  /* Floating Card */
+  .floating-card {
+    @apply bg-card rounded-xl shadow-lg border border-border/50;
+  }
+
+  /* Cinema Header */
+  .cinema-header {
+    @apply bg-secondary text-secondary-foreground;
+  }
+
+  /* Quick Booking Bar */
+  .quick-booking-bar {
+    @apply bg-card shadow-xl rounded-2xl p-4 -mt-8 relative z-10 mx-4 lg:mx-auto max-w-6xl;
+  }
+}
+
+@layer utilities {
+  .text-gradient-orange {
+    @apply bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent;
+  }
+
+  .bg-gradient-cinema {
+    @apply bg-gradient-to-br from-secondary via-secondary to-blue-900;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .cinematic-glass {
+    background: rgba(13, 23, 38, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .cinematic-glass-elevated {
+    background: rgba(18, 31, 49, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 50px rgba(5, 7, 11, 0.7);
+  }
+
+  .cinematic-mesh {
+    background-color: #05070B;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(255, 106, 26, 0.07) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(8, 20, 38, 0.6) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(8, 20, 38, 0.4) 0px, transparent 50%);
+  }
+
+  .glow-cinematic-orange {
+    box-shadow: 0 0 25px rgba(255, 106, 26, 0.35);
+  }
+
+  .glow-cinematic-subtle {
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5), 0 0 15px -3px rgba(255, 106, 26, 0.15);
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     CUSTOMER TYPOGRAPHY SYSTEM (Normalized Tokens)
+     Fonts: Sora (Titles & Headings) | Be Vietnam Pro (Body & UI)
+            JetBrains Mono (Strictly small editorial labels only)
+     ───────────────────────────────────────────────────────────── */
+
+  .customer-hero-title {
+    font-family: "Sora", sans-serif;
+    font-size: clamp(38px, 4.5vw, 64px);
+    font-weight: 750;
+    line-height: 1.02;
+    letter-spacing: normal;
+  }
+  @media (min-width: 768px) {
+    .customer-hero-title {
+      font-size: clamp(44px, 4.5vw, 64px);
+      line-height: 1.0;
+    }
+  }
+
+  .customer-page-title {
+    font-family: "Sora", sans-serif;
+    font-size: clamp(28px, 3.5vw, 34px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: normal;
+  }
+  @media (min-width: 768px) {
+    .customer-page-title {
+      font-size: clamp(32px, 2.5vw, 44px);
+      line-height: 1.08;
+    }
+  }
+
+  .customer-page-subtitle {
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: normal;
+  }
+  @media (min-width: 640px) {
+    .customer-page-subtitle {
+      font-size: 17px;
+    }
+  }
+
+  .customer-section-title {
+    font-family: "Sora", sans-serif;
+    font-size: clamp(22px, 2vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: normal;
+  }
+
+  .customer-card-title {
+    font-family: "Sora", sans-serif;
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: normal;
+  }
+
+  .customer-nav-item {
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 15px;
+    font-weight: 550;
+    line-height: 1.4;
+    letter-spacing: normal;
+  }
+
+  .customer-body {
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: normal;
+  }
+  @media (min-width: 640px) {
+    .customer-body {
+      font-size: 16px;
+      line-height: 1.65;
+    }
+  }
+
+  .customer-btn-label {
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: normal;
+  }
+  @media (min-width: 640px) {
+    .customer-btn-label {
+      font-size: 15px;
+    }
+  }
+
+  .customer-filter-chip {
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: normal;
+  }
+
+  .customer-metadata {
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 1.5;
+    letter-spacing: normal;
+  }
+  @media (min-width: 640px) {
+    .customer-metadata {
+      font-size: 14px;
+    }
+  }
+
+  .customer-mono-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     INTERNAL DASHBOARD COLOR & TYPOGRAPHY SYSTEM
+     Scoped strictly to internal staff/manager/admin routes.
+     Preserves customer frontend 100%.
+     ───────────────────────────────────────────────────────────── */
+
+  .internal-dashboard {
+    --app-bg: #F6F7F9;
+    --sidebar-bg: #FCFCFD;
+    --topbar-bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-elevated: #F1F3F5;
+    --surface-hover: #F1F3F5;
+    --input-surface: #FFFFFF;
+    --table-header: #F1F3F5;
+
+    --border: #E2E6EA;
+    --border-strong: #D2D8DE;
+
+    --text-primary: #1F2937;
+    --text-secondary: #667085;
+    --text-muted: #98A2B3;
+
+    --accent-orange: #F56A2A;
+    --accent-orange-soft: #FFF1E8;
+    --accent-blue: #557AA3;
+    --accent-blue-soft: #EEF4FA;
+    --accent-green: #348B6A;
+    --accent-green-soft: #EAF6F1;
+    --accent-amber: #C58A32;
+    --accent-amber-soft: #FFF6E7;
+    --accent-red: #C95461;
+    --accent-red-soft: #FCEDEF;
+
+    /* Overrides for Shadcn UI components nested in internal dashboards */
+    --background: #F6F7F9;
+    --foreground: #1F2937;
+    --card: #FFFFFF;
+    --card-foreground: #1F2937;
+    --popover: #FFFFFF;
+    --popover-foreground: #1F2937;
+    --primary: #F56A2A;
+    --primary-foreground: #FFFFFF;
+    --secondary: #F1F3F5;
+    --secondary-foreground: #1F2937;
+    --muted: #F1F3F5;
+    --muted-foreground: #667085;
+    --accent: #FFF1E8;
+    --accent-foreground: #C9501C;
+    --destructive: #C95461;
+    --destructive-foreground: #FFFFFF;
+    --border: #E2E6EA;
+    --input: #E2E6EA;
+    --ring: #F56A2A;
+
+    font-family: "Be Vietnam Pro", sans-serif;
+    background-color: var(--app-bg);
+    color: var(--text-primary);
+  }
+
+  .internal-dashboard h1,
+  .internal-dashboard h2,
+  .internal-dashboard h3,
+  .internal-dashboard h4,
+  .internal-dashboard h5,
+  .internal-dashboard h6 {
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    letter-spacing: normal;
+  }
+
+  .internal-dashboard .font-mono {
+    font-family: "Be Vietnam Pro", sans-serif;
+    letter-spacing: normal;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Typography Scale - Normalized to Be Vietnam Pro */
+  .internal-page-title {
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1F2937;
+    letter-spacing: -0.01em;
+  }
+
+  .internal-page-subtitle {
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #667085;
+    letter-spacing: normal;
+  }
+
+  .internal-section-title {
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1F2937;
+  }
+
+  .internal-metric-number {
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #1F2937;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .internal-metric-label {
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #667085;
+  }
+
+  .internal-sidebar-label {
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #667085;
+  }
+
+  .internal-table-header {
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #667085;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .internal-table-cell-main {
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: #1F2937;
+  }
+
+  .internal-table-cell-secondary {
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #667085;
+  }
+
+  .internal-btn-label {
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: normal;
+  }
+
+  .internal-input-text {
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #1F2937;
+  }
+
+  .internal-filter-chip {
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .internal-tiny-label {
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #667085;
+  }
+
+  /* Card style standard */
+  .internal-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E6EA;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  }
+
+  /*
+   * Compatibility layer for legacy internal pages
+   */
+  .internal-dashboard .cinematic-glass,
+  .internal-dashboard [class*="bg-[#080E1A]"],
+  .internal-dashboard [class*="bg-[#060A12]"],
+  .internal-dashboard [class*="bg-[#05070B]"],
+  .internal-dashboard [class*="bg-[#0B1220]"],
+  .internal-dashboard [class*="bg-[#101B2D]"],
+  .internal-dashboard [class*="bg-[#0D1624]"],
+  .internal-dashboard [class*="bg-[#101A2B]"],
+  .internal-dashboard [class*="bg-[#0A101D]"],
+  .internal-dashboard [class*="bg-[#0D1525]"] {
+    background-color: #FFFFFF !important;
+    border-color: #E2E6EA !important;
+    color: #1F2937;
+  }
+
+  .internal-dashboard [class*="bg-[#152238]"],
+  .internal-dashboard [class*="bg-[#111D30]"],
+  .internal-dashboard [class*="bg-[#1A2941]"] {
+    background-color: #FFFFFF !important;
+    border-color: #E2E6EA !important;
+  }
+
+  .internal-dashboard [class*="bg-[#17263D]"],
+  .internal-dashboard [class*="bg-[#20324E]"],
+  .internal-dashboard [class*="bg-[#132033]"] {
+    background-color: #F1F3F5 !important;
+    border-color: #E2E6EA !important;
+  }
+
+  .internal-dashboard [class*="bg-[#09111C]"] {
+    background-color: #F6F7F9 !important;
+  }
+
+  .internal-dashboard [class*="bg-black/40"],
+  .internal-dashboard [class*="bg-black/30"],
+  .internal-dashboard [class*="bg-black/20"] {
+    background-color: #F1F3F5 !important;
+  }
+
+  .internal-dashboard [class*="bg-white/5"],
+  .internal-dashboard [class*="bg-white/[0.02]"],
+  .internal-dashboard [class*="bg-white/[0.03]"] {
+    background-color: #FFFFFF !important;
+  }
+
+  .internal-dashboard [class*="hover:bg-white/10"]:hover,
+  .internal-dashboard [class*="hover:bg-white/[0.04]"]:hover,
+  .internal-dashboard [class*="hover:bg-white/5"]:hover {
+    background-color: #F1F3F5 !important;
+  }
+
+  .internal-dashboard [class*="border-white/5"],
+  .internal-dashboard [class*="border-white/10"],
+  .internal-dashboard [class*="border-white/15"],
+  .internal-dashboard [class*="border-white/20"],
+  .internal-dashboard [class*="border-[#22324A]"],
+  .internal-dashboard [class*="border-[#2B3C56]"],
+  .internal-dashboard [class*="border-[#3A4F6E]"] {
+    border-color: #E2E6EA !important;
+  }
+
+  .internal-dashboard .text-slate-100,
+  .internal-dashboard .text-slate-200,
+  .internal-dashboard [class*="text-[#F6F8FC]"],
+  .internal-dashboard [class*="text-[#F4F7FB]"],
+  .internal-dashboard .text-ops-text-primary {
+    color: #1F2937 !important;
+  }
+
+  .internal-dashboard .text-slate-300,
+  .internal-dashboard .text-slate-400,
+  .internal-dashboard [class*="text-[#B2BED0]"],
+  .internal-dashboard [class*="text-[#A9B4C7]"],
+  .internal-dashboard .text-ops-text-secondary {
+    color: #667085 !important;
+  }
+
+  .internal-dashboard .text-slate-500,
+  .internal-dashboard .text-gray-400,
+  .internal-dashboard .text-gray-500,
+  .internal-dashboard [class*="text-[#8795AA]"],
+  .internal-dashboard [class*="text-[#7F8CA3]"],
+  .internal-dashboard .text-ops-text-muted {
+    color: #98A2B3 !important;
+  }
+
+  /* Text contrast safety in internal dashboard */
+  .internal-dashboard .card .text-white,
+  .internal-dashboard [data-card] .text-white,
+  .internal-dashboard .internal-card .text-white {
+    color: #172033;
+  }
+  .internal-dashboard .card [class*="text-white/"],
+  .internal-dashboard [data-card] [class*="text-white/"],
+  .internal-dashboard .internal-card [class*="text-white/"] {
+    color: #667085;
+  }
+
+  /* Date Input Native Calendar Picker Indicator visibility on light surfaces */
+  .internal-dashboard input[type="date"] {
+    color-scheme: light;
+  }
+  .internal-dashboard input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.75;
+    filter: none;
+    transition: opacity 0.15s ease;
+  }
+  .internal-dashboard input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+  }
+
+  /* ops- surface & border tokens */
+  .internal-dashboard .bg-ops-surface {
+    background-color: #FFFFFF !important;
+  }
+
+  .internal-dashboard .bg-ops-surface-dark {
+    background-color: #F8F9FA !important;
+  }
+
+  .internal-dashboard .bg-ops-surface-card {
+    background-color: #FFFFFF !important;
+  }
+
+  .internal-dashboard .bg-ops-surface-hover:hover {
+    background-color: #F1F3F5 !important;
+  }
+
+  .internal-dashboard .border-ops-border-subtle {
+    border-color: #E2E6EA !important;
+  }
+
+  .internal-dashboard .border-ops-border-strong {
+    border-color: #D0D5DD !important;
+  }
+
+  .internal-dashboard .text-ops-accent-orange {
+    color: #F56A2A !important;
+  }
+
+  .internal-dashboard .bg-ops-accent-orange {
+    background-color: #F56A2A !important;
+  }
+
+  /* Remap text-white and text-white/x on light surfaces (excluding solid colored buttons/badges) */
+  .internal-dashboard [class*="text-white/90"],
+  .internal-dashboard [class*="text-white/80"] {
+    color: #1F2937 !important;
+  }
+
+  .internal-dashboard [class*="text-white/70"],
+  .internal-dashboard [class*="text-white/60"] {
+    color: #667085 !important;
+  }
+
+  .internal-dashboard [class*="text-white/50"],
+  .internal-dashboard [class*="text-white/40"] {
+    color: #98A2B3 !important;
+  }
+
+  .internal-dashboard [class*="text-white/30"],
+  .internal-dashboard [class*="text-white/20"] {
+    color: #B6BEC9 !important;
+  }
+
+  /* Disabled controls - legible contrast rule */
+  .internal-dashboard button:disabled,
+  .internal-dashboard input:disabled,
+  .internal-dashboard select:disabled,
+  .internal-dashboard [aria-disabled="true"] {
+    background-color: #F3F4F6 !important;
+    border-color: #E2E6EA !important;
+    color: #9AA4B2 !important;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+  }
+
+  /* Consistent page hierarchy */
+  .internal-dashboard main h1 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1F2937;
+    letter-spacing: -0.01em;
+  }
+
+  .internal-dashboard main h1 + p {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #667085;
+  }
+
+  .internal-dashboard main h2 {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1F2937;
+  }
+
+  .internal-dashboard button {
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Forms & inputs: 42-44px height, white surface, border #E2E6EA */
+  .internal-dashboard input:not([type="checkbox"]):not([type="radio"]),
+  .internal-dashboard select,
+  .internal-dashboard button[role="combobox"] {
+    min-height: 42px;
+    max-height: 44px;
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E6EA !important;
+    color: #1F2937 !important;
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    border-radius: 10px;
+  }
+
+  .internal-dashboard textarea {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E6EA !important;
+    color: #1F2937 !important;
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    border-radius: 10px;
+  }
+
+  .internal-dashboard input::placeholder,
+  .internal-dashboard textarea::placeholder {
+    color: #98A2B3 !important;
+    opacity: 1;
+  }
+
+  .internal-dashboard input:focus,
+  .internal-dashboard select:focus,
+  .internal-dashboard textarea:focus,
+  .internal-dashboard button[role="combobox"]:focus-visible {
+    border-color: #F56A2A !important;
+    box-shadow: 0 0 0 2px rgba(245, 106, 42, 0.2);
+    outline: none;
+  }
+
+  /* Table styles: Header #F1F3F5, Row hover #F1F3F5 */
+  .internal-dashboard table {
+    background-color: #FFFFFF;
+  }
+
+  .internal-dashboard thead {
+    background-color: #F1F3F5 !important;
+  }
+
+  .internal-dashboard th {
+    color: #667085 !important;
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: normal;
+    text-transform: none !important;
+    border-color: #E2E6EA !important;
+  }
+
+  .internal-dashboard td {
+    border-color: #E2E6EA !important;
+    color: #1F2937;
+    line-height: 1.5;
+    font-size: 14px;
+  }
+
+  .internal-dashboard tbody tr {
+    border-color: #E2E6EA !important;
+    transition: background-color 150ms ease;
+  }
+
+  .internal-dashboard tbody tr:hover {
+    background-color: #F1F3F5 !important;
+  }
+
+  /* Icon action buttons */
+  .internal-dashboard td button[class~="w-8"][class~="h-8"],
+  .internal-dashboard td button[class~="h-8"]:has(svg:only-child) {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    border-radius: 8px;
+    border: 1px solid #E2E6EA !important;
+    background-color: #FFFFFF !important;
+    color: #667085 !important;
+  }
+
+  .internal-dashboard td button[class~="w-8"][class~="h-8"]:hover,
+  .internal-dashboard td button[class~="h-8"]:has(svg:only-child):hover {
+    background-color: #F1F3F5 !important;
+    color: #1F2937 !important;
+  }
+
+  .internal-dashboard td button svg,
+  .internal-dashboard [class*="rounded-"][class*="bg-[#132033]"] > svg {
+    color: currentColor;
+    stroke-width: 2;
+  }
+
+  @media (max-width: 767px) {
+    .internal-dashboard main h1,
+    .internal-page-title {
+      font-size: 30px;
+    }
+
+    .internal-dashboard main h1 + p,
+    .internal-page-subtitle {
+      font-size: 15px;
+    }
+  }
+
+  /* Global Radix UI Dialog / Modal light theme rules */
+  [role="dialog"] [class*="text-white/80"],
+  [role="dialog"] [class*="text-white/70"],
+  [role="dialog"] [class*="text-white/60"] {
+    color: #667085 !important;
+  }
+
+  [role="dialog"] [class*="text-white/50"],
+  [role="dialog"] [class*="text-white/40"] {
+    color: #98A2B3 !important;
+  }
+
+  [role="dialog"] [class*="border-white/10"],
+  [role="dialog"] [class*="border-white/5"] {
+    border-color: #E2E6EA !important;
+  }
+
+  [role="dialog"] [class*="bg-black/50"],
+  [role="dialog"] [class*="bg-black/40"],
+  [role="dialog"] [class*="bg-black/30"] {
+    background-color: #FFFFFF !important;
+    border-color: #E2E6EA !important;
+    color: #1F2937 !important;
+  }
+}
+
+/* =========================================================
+   PERMANENT SCROLLBAR & BODY LOCK STABILITY FIX
+   CRITICAL: MUST REMAIN UNLAYERED (outside @layer) to override
+   third-party runtime style tags (e.g. react-remove-scroll-bar)
+   ========================================================= */
+html {
+  scrollbar-gutter: stable !important;
+  overflow-y: scroll !important;
+}
+
+:root:root:root body[data-scroll-locked],
+html:root body[data-scroll-locked],
+html body[data-scroll-locked],
+body[data-scroll-locked] {
+  margin-right: 0px !important;
+  margin-left: 0px !important;
+  padding-right: 0px !important;
+  padding-left: 0px !important;
+  position: static !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+:root:root:root body[data-scroll-locked] * {
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+:root:root:root .with-scroll-bars-hidden,
+html:root .with-scroll-bars-hidden,
+.with-scroll-bars-hidden {
+  padding-right: 0px !important;
+}
+
+:root:root:root .right-scroll-bar-position,
+html:root .right-scroll-bar-position,
+.right-scroll-bar-position {
+  right: 0px !important;
+}
+
+:root:root:root .width-before-scroll-bar,
+html:root .width-before-scroll-bar,
+.width-before-scroll-bar {
+  margin-right: 0px !important;
+}

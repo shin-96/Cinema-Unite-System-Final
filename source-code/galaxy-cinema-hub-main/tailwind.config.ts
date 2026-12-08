@@ -1,0 +1,182 @@
+import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
+
+export default {
+  darkMode: ["class"],
+  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  prefix: "",
+  theme: {
+    container: {
+      center: true,
+      padding: "2rem",
+      screens: {
+        "2xl": "1400px",
+      },
+    },
+    extend: {
+      fontFamily: {
+        sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+        sora: ['Sora', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
+      colors: {
+        premiere: {
+          base: "#06070C",
+          midnight: "#0A1020",
+          surface: "#12182A",
+          orange: "#FF6422",
+          coral: "#FF3D6E",
+          gold: "#FFC857",
+          cyan: "#35D6ED",
+          violet: "#7557FF",
+          white: "#FFF8F1",
+          muted: "#A7AFBF",
+        },
+        cinematic: {
+          black: "#05070B",
+          navy: "#081426",
+          surface: "#0D1726",
+          elevated: "#121F31",
+          orange: "#FF6A1A",
+          amber: "#FFB45B",
+          white: "#F6F3EE",
+          muted: "#8C98AA",
+          border: "rgba(255, 255, 255, 0.08)",
+          success: "#37D67A",
+          warning: "#FFC857",
+          danger: "#FF4D5A",
+          info: "#54C7EC",
+        },
+        ops: {
+          bg: "#0B1220",
+          sidebar: "#101B2D",
+          surface: "#152238",
+          elevated: "#1A2941",
+          hover: "#20324E",
+          input: "#111D30",
+          tableHeader: "#17263D",
+          border: "#2B3C56",
+          borderStrong: "#3A4F6E",
+          text: {
+            primary: "#F6F8FC",
+            secondary: "#B2BED0",
+            muted: "#8795AA",
+          },
+          orange: "#FF9A45",
+          orangeBright: "#FFB15F",
+          blue: "#64A5FF",
+          cyan: "#54D6E8",
+          green: "#45D99A",
+          red: "#FF7084",
+          yellow: "#F8C45A",
+        },
+        border: "var(--border)",
+        input: "var(--input)",
+        ring: "var(--ring)",
+        background: "var(--background)",
+        foreground: "var(--foreground)",
+        surface: {
+          DEFAULT: "var(--surface)",
+          soft: "var(--surface-soft)",
+          raised: "var(--surface-raised)",
+          selected: "var(--selected-surface)",
+        },
+        "selected-surface": "var(--selected-surface)",
+        coral: "var(--coral)",
+        gold: "var(--gold)",
+        navy: "var(--navy)",
+        primary: {
+          DEFAULT: "var(--primary)",
+          foreground: "var(--primary-foreground)",
+        },
+        secondary: {
+          DEFAULT: "var(--secondary)",
+          foreground: "var(--secondary-foreground)",
+        },
+        destructive: {
+          DEFAULT: "var(--destructive)",
+          foreground: "var(--destructive-foreground)",
+        },
+        success: {
+          DEFAULT: "var(--success)",
+          foreground: "var(--success-foreground)",
+        },
+        warning: {
+          DEFAULT: "var(--warning)",
+          foreground: "var(--warning-foreground)",
+        },
+        muted: {
+          DEFAULT: "var(--muted)",
+          foreground: "var(--muted-foreground)",
+        },
+        accent: {
+          DEFAULT: "var(--accent)",
+          foreground: "var(--accent-foreground)",
+        },
+        popover: {
+          DEFAULT: "var(--popover)",
+          foreground: "var(--popover-foreground)",
+        },
+        card: {
+          DEFAULT: "var(--card)",
+          foreground: "var(--card-foreground)",
+        },
+        cinema: {
+          orange: "hsl(var(--cinema-orange))",
+          blue: "hsl(var(--cinema-blue))",
+          "blue-light": "hsl(var(--cinema-blue-light))",
+          gold: "hsl(var(--cinema-gold))",
+          silver: "hsl(var(--cinema-silver))",
+        },
+        seat: {
+          available: "hsl(var(--seat-available))",
+          selected: "hsl(var(--seat-selected))",
+          held: "hsl(var(--seat-held))",
+          sold: "hsl(var(--seat-sold))",
+          vip: "hsl(var(--seat-vip))",
+          couple: "hsl(var(--seat-couple))",
+        },
+        age: {
+          p: "hsl(var(--age-p))",
+          t13: "hsl(var(--age-t13))",
+          t16: "hsl(var(--age-t16))",
+          t18: "hsl(var(--age-t18))",
+        },
+        sidebar: {
+          DEFAULT: "hsl(var(--sidebar-background))",
+          foreground: "hsl(var(--sidebar-foreground))",
+          primary: "hsl(var(--sidebar-primary))",
+          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
+          accent: "hsl(var(--sidebar-accent))",
+          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
+          border: "hsl(var(--sidebar-border))",
+          ring: "hsl(var(--sidebar-ring))",
+        },
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+      },
+      keyframes: {
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        pulse: {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.5" },
+        },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
+      },
+    },
+  },
+  plugins: [tailwindcssAnimate],
+} satisfies Config;

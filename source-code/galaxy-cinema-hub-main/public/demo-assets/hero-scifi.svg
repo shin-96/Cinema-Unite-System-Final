@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <radialGradient id="nebula" cx="65%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FF5A1F" stop-opacity="0.8"/>
+      <stop offset="25%" stop-color="#7557FF" stop-opacity="0.6"/>
+      <stop offset="55%" stop-color="#17243B" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0B0D14" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="starlight" cx="40%" cy="20%" r="30%">
+      <stop offset="0%" stop-color="#35D6ED" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="horizon" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#0B0D14" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#0B0D14" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFC857" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep space background -->
+  <rect width="1920" height="1080" fill="#0B0D14"/>
+  <rect width="1920" height="1080" fill="url(#nebula)"/>
+  <rect width="1920" height="1080" fill="url(#starlight)"/>
+
+  <!-- Geometric planet silhouette -->
+  <circle cx="1350" cy="420" r="320" fill="#111622" stroke="#FF5A1F" stroke-width="2" stroke-opacity="0.3"/>
+  <ellipse cx="1350" cy="420" rx="440" ry="80" fill="none" stroke="#35D6ED" stroke-width="3" stroke-opacity="0.4" transform="rotate(-15 1350 420)"/>
+
+  <!-- Ambient light shafts -->
+  <polygon points="400,0 700,0 1200,1080 300,1080" fill="url(#beam)"/>
+
+  <!-- Celestial stars -->
+  <g fill="#FFF8F2" opacity="0.6">
+    <circle cx="200" cy="180" r="1.5"/>
+    <circle cx="450" cy="90" r="2"/>
+    <circle cx="780" cy="220" r="1.5"/>
+    <circle cx="950" cy="140" r="2.5"/>
+    <circle cx="1120" cy="80" r="1"/>
+    <circle cx="1600" cy="190" r="2"/>
+    <circle cx="1750" cy="310" r="1.5"/>
+    <circle cx="320" cy="450" r="1"/>
+    <circle cx="620" cy="380" r="1.5"/>
+  </g>
+
+  <!-- Bottom horizon gradient -->
+  <rect width="1920" height="1080" fill="url(#horizon)"/>
+</svg>

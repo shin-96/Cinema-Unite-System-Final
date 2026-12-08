@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="screenBeam" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8F2" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#FF5A1F" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0B0D14"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="#0B0D14"/>
+  <path d="M 200,120 Q 600,80 1000,120 L 950,420 Q 600,380 250,420 Z" fill="url(#screenBeam)"/>
+  <!-- Cinema Seats Rows -->
+  <g fill="#171E2B">
+    <ellipse cx="600" cy="550" rx="380" ry="40"/>
+    <ellipse cx="600" cy="620" rx="460" ry="45"/>
+    <ellipse cx="600" cy="700" rx="540" ry="50"/>
+  </g>
+  <text x="600" y="270" font-family="'Sora', sans-serif" font-weight="900" font-size="32" fill="#0B0D14" text-anchor="middle">GALAXY LASER AUDITORIUM</text>
+</svg>
