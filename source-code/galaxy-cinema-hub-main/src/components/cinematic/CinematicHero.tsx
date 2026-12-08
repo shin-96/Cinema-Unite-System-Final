@@ -1,10 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Link } from "react-router-dom";
-import { Play, Ticket, ChevronLeft, ChevronRight, X, Clock } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Play, Ticket, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { apiCall, API_ENDPOINTS, getImageUrl } from "@/lib/api";
-import { resolveMovieBackdrop } from "@/lib/demoAssets";
 import { cn } from "@/lib/utils";
 
 interface HeroSlide {
@@ -17,36 +16,6 @@ interface HeroSlide {
   description?: string;
   movie_id?: number | string;
 }
-
-const DEFAULT_SLIDES: HeroSlide[] = [
-  {
-    image_url: resolveMovieBackdrop(null, 0),
-    title: "Chrono Odyssey: Du Hành Thời Gian",
-    age_rating: "T16",
-    duration: 148,
-    genre: "Khoa Học Viễn Tưởng • IMAX Laser",
-    description:
-      "Khám phá chiều không gian song song với công nghệ hình ảnh Laser sắc nét và hệ thống âm thanh vòm Dolby Atmos.",
-  },
-  {
-    image_url: resolveMovieBackdrop(null, 1),
-    title: "Velocity Apex: Đường Đua Sinh Tử",
-    age_rating: "T13",
-    duration: 125,
-    genre: "Hành Động • Giật Gân",
-    description:
-      "Những pha rượt đuổi nghẹt thở với tốc độ siêu thanh trên nền bối cảnh đô thị tương lai rực rỡ ánh đèn neon.",
-  },
-  {
-    image_url: resolveMovieBackdrop(null, 2),
-    title: "Hoàng Hôn Trên Đỉnh Everest",
-    age_rating: "P",
-    duration: 110,
-    genre: "Phiêu Lưu • Hùng Vĩ",
-    description:
-      "Hành trình chạm tới nóc nhà thế giới trong khung cảnh tráng lệ của ánh hoàng hôn vĩnh cửu.",
-  },
-];
 
 function extractYouTubeId(url: string): string | null {
   const match = url.match(
@@ -112,10 +81,8 @@ const HeroLoadingSkeleton: React.FC = () => {
 };
 
 export const CinematicHero: React.FC = () => {
-  // Explicit 3-State Architecture:
-  // State A: loading === true (renders HeroLoadingSkeleton, zero demo banners)
-  // State B: loading === false, slides contains real uploaded banners (preloaded)
-  // State C: loading === false, slides contains fallback demo banners (when no real banners exist)
+  const navigate = useNavigate();
+  // Show only banners configured in the database; hide the hero when none exist.
   const [loading, setLoading] = useState(true);
   const [slides, setSlides] = useState<HeroSlide[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -126,7 +93,7 @@ export const CinematicHero: React.FC = () => {
   const heroRef = useRef<HTMLDivElement>(null);
   const touchStartY = useRef<number | null>(null);
 
-  // 1. Fetch Banners with Strict 3-State Priority:
+  // Fetch and preload the configured banners.
   useEffect(() => {
     let isCancelled = false;
 
@@ -161,9 +128,7 @@ export const CinematicHero: React.FC = () => {
               image_url: fullUrl,
               title: p.title || `Galaxy Feature ${i + 1}`,
               target_url: p.target_url,
-              age_rating: i % 2 === 0 ? "T16" : "T13",
-              duration: 120 + ((i * 12) % 35),
-              genre: "Phim Chiếu Rạp • Premiere",
+              genre: "Phim Chiếu Rạp",
               description:
                 "Thưởng thức tác phẩm điện ảnh đỉnh cao với chất lượng âm thanh vòm Dolby Atmos và màn chiếu sắc nét chuẩn quốc tế.",
             };
@@ -184,15 +149,14 @@ export const CinematicHero: React.FC = () => {
             setSlides(mappedSlides);
           }
         } else {
-          // State C: Backend loaded, but no active real banners exist -> Demo fallback
           if (!isCancelled) {
-            setSlides(DEFAULT_SLIDES);
+            setSlides([]);
           }
         }
       } catch (error) {
-        console.warn("Could not fetch posters from backend, using fallback slides", error);
+        console.warn("Could not fetch posters from backend", error);
         if (!isCancelled) {
-          setSlides(DEFAULT_SLIDES);
+          setSlides([]);
         }
       } finally {
         if (!isCancelled) {
@@ -289,11 +253,13 @@ export const CinematicHero: React.FC = () => {
       const ytId = extractYouTubeId(slide.target_url);
       if (ytId) {
         setTrailerUrl(`https://www.youtube.com/embed/${ytId}?autoplay=1`);
+      } else if (slide.target_url.startsWith("/")) {
+        navigate(slide.target_url);
       } else {
         window.open(slide.target_url, "_blank", "noopener");
       }
     } else {
-      setTrailerUrl("https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1");
+      navigate("/movies");
     }
   };
 
@@ -301,7 +267,9 @@ export const CinematicHero: React.FC = () => {
     return <HeroLoadingSkeleton />;
   }
 
-  const currentSlide = slides[currentIndex] || slides[0] || DEFAULT_SLIDES[0];
+  if (slides.length === 0) return null;
+
+  const currentSlide = slides[currentIndex] || slides[0];
 
   // 3-Visible Banners Stack Geometry:
   // Active banner height: 76% of hero container
@@ -461,16 +429,8 @@ export const CinematicHero: React.FC = () => {
               }}
               className="flex items-center gap-2.5 mb-2"
             >
-              <span className="px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wider uppercase bg-primary/15 text-primary border border-primary/30 backdrop-blur-md font-mono">
-                {currentSlide.age_rating || "T16"}
-              </span>
-              <div className="flex items-center gap-1.5 customer-metadata text-foreground/90">
-                <Clock className="w-3.5 h-3.5 text-gold" />
-                <span>{currentSlide.duration || 120} phút</span>
-              </div>
-              <span className="text-muted-foreground text-xs">•</span>
               <span className="customer-metadata text-gold font-semibold uppercase">
-                {currentSlide.genre || "IMAX Laser Premiere"}
+                {currentSlide.genre || "Phim Chiếu Rạp"}
               </span>
             </motion.div>
 
@@ -516,7 +476,7 @@ export const CinematicHero: React.FC = () => {
               }}
               className="flex items-center gap-3 sm:gap-4 pt-1"
             >
-              <Link to="/movies">
+              <Link to={currentSlide.target_url?.startsWith("/movie/") ? currentSlide.target_url : "/movies"}>
                 <Button className="h-11 px-7 rounded-md bg-primary hover:bg-primary/90 text-white customer-btn-label shadow-lg shadow-primary/25 transition-all hover:scale-[1.02] active:scale-[0.98]">
                   <Ticket className="w-4 h-4 mr-2" />
                   ĐẶT VÉ NGAY
@@ -529,7 +489,7 @@ export const CinematicHero: React.FC = () => {
                 className="h-11 px-6 rounded-md bg-surface/80 hover:bg-surface border-border text-foreground customer-btn-label backdrop-blur-md transition-all hover:scale-[1.02] active:scale-[0.98] shadow-sm"
               >
                 <Play className="w-3.5 h-3.5 mr-2 fill-current text-gold" />
-                XEM TRAILER
+                {currentSlide.target_url && extractYouTubeId(currentSlide.target_url) ? "XEM TRAILER" : "XEM CHI TIẾT"}
               </Button>
             </motion.div>
           </div>

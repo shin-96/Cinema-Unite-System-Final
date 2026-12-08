@@ -160,6 +160,9 @@ class SeatIncidentController
     {
         AuthMiddleware::requireAdmin();
         $note = trim((string) ($this->input()['admin_note'] ?? ''));
+        if ($action === 'reject' && $note === '') {
+            return Response::error('Vui lòng nhập lý do từ chối báo cáo.', 422);
+        }
         $transitions = ['confirm' => ['from' => 'Pending', 'to' => 'Confirmed'], 'reject' => ['from' => 'Pending', 'to' => 'Rejected'], 'resolve' => ['from' => 'Confirmed', 'to' => 'Resolved']];
         $transition = $transitions[$action];
         try {
@@ -173,7 +176,7 @@ class SeatIncidentController
             $sql = $action === 'resolve'
                 ? "UPDATE seat_incidents SET status = 'Resolved', admin_note = :note, resolved_by = :user_id, resolved_at = NOW() WHERE id = :id"
                 : 'UPDATE seat_incidents SET status = :status, admin_note = :note, reviewed_by = :user_id, reviewed_at = NOW() WHERE id = :id';
-            $params = [':note' => $note ?: null, ':user_id' => $this->userId(), ':id' => $id];
+            $params = [':note' => $note === '' ? null : $note, ':user_id' => $this->userId(), ':id' => $id];
             if ($action !== 'resolve') $params[':status'] = $transition['to'];
             $this->db->prepare($sql)->execute($params);
             if ($incident['scope'] === 'Seat') {

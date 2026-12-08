@@ -222,7 +222,7 @@ const SeatIncidentsPage: React.FC = () => {
   };
 
   const runAdminAction = async () => {
-    if (!adminAction) return;
+    if (!adminAction || (adminAction.action === "reject" && !adminNote.trim())) return;
     const endpoints = {
       confirm: API_ENDPOINTS.SEAT_INCIDENT_CONFIRM,
       reject: API_ENDPOINTS.SEAT_INCIDENT_REJECT,
@@ -284,7 +284,7 @@ const SeatIncidentsPage: React.FC = () => {
             <div className="space-y-2">
               <Label>Phòng chiếu</Label>
               <Select value={hallId} onValueChange={(value) => { setHallId(value); setSelectedSeatIds(new Set()); }}>
-                <SelectTrigger><SelectValue placeholder="Chọn phòng chiếu" /></SelectTrigger>
+                <SelectTrigger aria-label="Phòng chiếu"><SelectValue placeholder="Chọn phòng chiếu" /></SelectTrigger>
                 <SelectContent>
                   {halls.map((hall) => <SelectItem key={hall.hall_id} value={String(hall.hall_id)}>{hall.hall_name}</SelectItem>)}
                 </SelectContent>
@@ -296,7 +296,7 @@ const SeatIncidentsPage: React.FC = () => {
                 setIssueType(value);
                 if (ISSUE_TYPES.find((item) => item.value === value)?.scope === "Hall") setSelectedSeatIds(new Set());
               }}>
-                <SelectTrigger><SelectValue placeholder="Chọn loại sự cố" /></SelectTrigger>
+                <SelectTrigger aria-label="Loại sự cố"><SelectValue placeholder="Chọn loại sự cố" /></SelectTrigger>
                 <SelectContent>
                   <div className="px-2 py-1.5 text-xs font-semibold text-[#667085]">Liên quan đến ghế</div>
                   {ISSUE_TYPES.filter((item) => item.scope === "Seat").map((item) => <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>)}
@@ -459,8 +459,8 @@ const SeatIncidentsPage: React.FC = () => {
       <AlertDialog open={!!adminAction} onOpenChange={(open) => { if (!open) { setAdminAction(null); setAdminNote(""); } }}>
         <AlertDialogContent>
           <AlertDialogHeader><AlertDialogTitle>{adminAction?.action === "confirm" ? "Xác nhận xử lý sự cố?" : adminAction?.action === "resolve" ? "Xác nhận đã sửa xong?" : "Từ chối báo cáo?"}</AlertDialogTitle><AlertDialogDescription>{adminAction?.incident.scope === "Hall" ? "Cập nhật trạng thái xử lý cho sự cố phòng chiếu này." : adminAction?.action === "confirm" ? "Các ghế tiếp tục bị khóa cho đến khi admin xác nhận sửa xong." : adminAction?.action === "resolve" ? "Các ghế sẽ được khôi phục đúng trạng thái trước khi báo cáo." : "Các ghế sẽ được khôi phục vì báo cáo không hợp lệ."}</AlertDialogDescription></AlertDialogHeader>
-          <div className="space-y-2"><Label htmlFor="admin-note">Ghi chú xử lý</Label><Textarea id="admin-note" value={adminNote} onChange={(event) => setAdminNote(event.target.value)} placeholder="Thông tin kiểm tra hoặc sửa chữa..." /></div>
-          <AlertDialogFooter><AlertDialogCancel disabled={submitting}>Hủy</AlertDialogCancel><AlertDialogAction disabled={submitting} onClick={(event) => { event.preventDefault(); void runAdminAction(); }} className={adminAction?.action === "reject" ? "bg-[#C95461] hover:bg-[#A84250]" : adminAction?.action === "resolve" ? "bg-[#348B6A] hover:bg-[#287457]" : "bg-[#F56A2A] hover:bg-[#D95B22]"}>{submitting && <Loader2 className="w-4 h-4 animate-spin mr-2" />} Xác nhận</AlertDialogAction></AlertDialogFooter>
+          <div className="space-y-2"><Label htmlFor="admin-note">{adminAction?.action === "reject" ? "Lý do từ chối (bắt buộc)" : "Ghi chú xử lý"}</Label><Textarea id="admin-note" value={adminNote} onChange={(event) => setAdminNote(event.target.value)} placeholder="Thông tin kiểm tra hoặc sửa chữa..." /></div>
+          <AlertDialogFooter><AlertDialogCancel disabled={submitting}>Hủy</AlertDialogCancel><AlertDialogAction disabled={submitting || (adminAction?.action === "reject" && !adminNote.trim())} onClick={(event) => { event.preventDefault(); void runAdminAction(); }} className={adminAction?.action === "reject" ? "bg-[#C95461] hover:bg-[#A84250]" : adminAction?.action === "resolve" ? "bg-[#348B6A] hover:bg-[#287457]" : "bg-[#F56A2A] hover:bg-[#D95B22]"}>{submitting && <Loader2 className="w-4 h-4 animate-spin mr-2" />} Xác nhận</AlertDialogAction></AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </div>

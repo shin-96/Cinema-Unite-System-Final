@@ -2,7 +2,7 @@
 
 Hệ thống đặt vé và quản lý rạp chiếu phim — đồ án học phần Quản lý dự án phần mềm (841111), Nhóm 1, Trường Đại học Sài Gòn.
 
-Repo này là bản nộp ngày 11/12/2026, lấy nguyên trạng từ nhánh `Thành-Tài` (commit `5402336`) của repo gốc Cinema-Unite-System.
+Repo này là bản nộp ngày 11/12/2026, lấy nguyên trạng từ nhánh `shin_12_8` (commit `ec95296`, cập nhật từ nhánh `Thành-Tài`) của repo gốc Cinema-Unite-System.
 
 ## Công nghệ
 

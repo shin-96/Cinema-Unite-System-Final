@@ -1,84 +1,82 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import SeatIncidentsPage from "./SeatIncidentsPage";
-import { apiCall } from "@/lib/api";
+import { API_ENDPOINTS, apiCall } from "@/lib/api";
 
-vi.mock("@/lib/api", () => ({ apiCall: vi.fn() }));
-vi.mock("@/contexts/AppContext", () => ({ useAuth: () => ({ user: { id: "3", role: "staff" } }) }));
-vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
+const state = vi.hoisted(() => ({ role: "staff", toast: vi.fn() }));
+vi.mock("@/contexts/AppContext", () => ({ useAuth: () => ({ user: { role: state.role } }) }));
+vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: state.toast }) }));
+vi.mock("@/lib/api", async (original) => ({
+  ...await original<typeof import("@/lib/api")>(), apiCall: vi.fn(),
+}));
 const api = vi.mocked(apiCall);
-const report = {
-  id: 10, description: "Gãy tay vịn", status: "Pending", row_code: "A", number: 1,
-  hall_name: "Phòng 1", cinema_name: "Rạp thử", reporter_email: "staff@test.local",
-  created_at: "2026-09-26 10:00:00", affected_tickets: 2,
-};
-const clients: QueryClient[] = [];
-function mount(admin = false) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
-  clients.push(client);
-  return render(<QueryClientProvider client={client}><SeatIncidentsPage admin={admin} /></QueryClientProvider>);
-}
-const posts = () => api.mock.calls.filter(([, options]) => options?.method === "POST");
-
+const issue = { id: 10, scope: "Seat", status: "Pending", description: "Gãy tay vịn", seat_codes: "A1", created_at: "2026-12-08 10:00:00" };
+const seat = { hall_id: 1, hall_name: "Phòng 1", cinema_name: "Rạp thử", row_code: "A", seat_type_name: "Thường" };
+const writes = () => api.mock.calls.filter(([, opts]) => opts?.method === "POST" || opts?.method === "PUT");
 beforeEach(() => {
-  api.mockReset();
-  api.mockImplementation(async (url, options) => {
-    if (options?.method === "POST") return { success: true, data: { id: 10 } };
-    if (url.endsWith("/halls")) return { success: true, data: { halls: [{ id: 1, name: "Phòng 1", cinema_name: "Rạp thử", total_seats: 3, active_seats: 2 }] } };
-    if (url.endsWith("/seats")) return { success: true, data: { seats: [
-      { id: 1, row_code: "A", number: 1, status: "Active", incident_status: null },
-      { id: 2, row_code: "A", number: 2, status: "Broken", incident_status: "Pending" },
+  state.role = "staff";
+  api.mockReset().mockImplementation(async (url, opts) => {
+    if (opts?.method === "POST" || opts?.method === "PUT") return { success: true };
+    if (url === API_ENDPOINTS.SEAT_INCIDENT_OPTIONS) return { data: { seats: [
+      { ...seat, id: 1, number: 1, status: "Active" }, { ...seat, id: 2, number: 2, status: "Broken" },
     ] } };
-    return { success: true, data: { reports: [report] } };
+    if (url === API_ENDPOINTS.SEAT_INCIDENTS) return { data: { items: [issue] } };
+    throw new Error("Unexpected URL " + url);
   });
+  vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
+  if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
 });
-afterEach(() => { cleanup(); clients.splice(0).forEach(client => client.clear()); });
-
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+async function select(label: string, name: string) {
+  fireEvent.keyDown(screen.getByRole("combobox", { name: label }), { key: "ArrowDown" });
+  const option = await screen.findByRole("option", { name });
+  fireEvent.keyDown(option, { key: "Enter" });
+}
+async function openAdminAction(name: string) {
+  state.role = "admin";
+  render(<SeatIncidentsPage />);
+  const article = await screen.findByRole("article");
+  fireEvent.click(within(article).getByRole("button", { name }));
+  return within(await screen.findByRole("alertdialog"));
+}
 describe("Seat incident workflow", () => {
-  it("requires explicit confirmation before sending and disables locked seats", async () => {
-    mount();
-    await screen.findByRole("option", { name: "Rạp thử — Phòng 1" });
-    fireEvent.change(screen.getByLabelText("Phòng chiếu"), { target: { value: "1" } });
-    fireEvent.click(await screen.findByRole("button", { name: "Ghế A1" }));
-    expect(screen.getByRole("button", { name: /Ghế A2/ })).toBeDisabled();
-    fireEvent.change(screen.getByLabelText("Mô tả sự cố"), { target: { value: "Gãy tay vịn" } });
-    fireEvent.click(screen.getByRole("button", { name: "Kiểm tra và gửi báo cáo" }));
-    expect(posts()).toHaveLength(0);
+  it("locks out broken seats and requires confirmation before reporting", async () => {
+    render(<SeatIncidentsPage />);
+    await screen.findByText(issue.description);
+    await select("Phòng chiếu", "Phòng 1");
+    await select("Loại sự cố", "Ghế gãy / lỏng");
+    fireEvent.click(screen.getByTitle("Chọn ghế A1 (Thường)"));
+    expect(screen.getByTitle("A2 đang bị khóa")).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Mô tả chi tiết"), { target: { value: issue.description } });
     fireEvent.click(screen.getByRole("button", { name: "Xác nhận và gửi admin" }));
-    await waitFor(() => expect(posts()).toHaveLength(1));
-    expect(JSON.parse(posts()[0][1]!.body as string)).toEqual({ seat_id: 1, description: "Gãy tay vịn", confirmed: true });
-    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(writes()).toHaveLength(0);
+    fireEvent.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "Gửi báo cáo" }));
+    await waitFor(() => expect(writes()).toHaveLength(1));
+    expect(writes()[0][0]).toBe(API_ENDPOINTS.SEAT_INCIDENTS);
+    expect(JSON.parse(writes()[0][1]!.body as string)).toEqual({ hall_id: 1, scope: "Seat", seat_ids: [1], issue_type: "Ghế gãy / lỏng", description: issue.description });
   });
-
-  it("keeps staff out of admin review actions", async () => {
-    mount();
-    await screen.findByText("Gãy tay vịn");
-    expect(screen.queryByRole("button", { name: "Duyệt và khóa ghế" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Từ chối báo cáo" })).not.toBeInTheDocument();
+  it("shows the staff report without admin actions", async () => {
+    render(<SeatIncidentsPage />);
+    const article = within(await screen.findByRole("article"));
+    expect(article.getByText(issue.description)).toBeVisible();
+    expect(article.queryByRole("button")).toBeNull();
   });
-
-  it("shows affected tickets and requires a rejection reason", async () => {
-    mount(true);
-    fireEvent.click(await screen.findByRole("button", { name: "Từ chối báo cáo" }));
-    expect(screen.getByText(/Có 2 vé đã bán/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Xác nhận" })).toBeDisabled();
-    fireEvent.change(screen.getByLabelText("Lý do từ chối (bắt buộc)"), { target: { value: "Đã kiểm tra, ghế sử dụng bình thường" } });
-    fireEvent.click(screen.getByRole("button", { name: "Xác nhận" }));
-    await waitFor(() => expect(posts()).toHaveLength(1));
-    expect(posts()[0][0]).toMatch(/\/10\/review$/);
-    expect(JSON.parse(posts()[0][1]!.body as string).action).toBe("reject");
-    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  it("requires a nonblank rejection reason and submits it", async () => {
+    const dialog = await openAdminAction("Từ chối");
+    const reason = dialog.getByLabelText("Lý do từ chối (bắt buộc)");
+    const confirm = dialog.getByRole("button", { name: "Xác nhận" });
+    fireEvent.change(reason, { target: { value: "   " } });
+    expect(confirm).toBeDisabled();
+    expect(writes()).toHaveLength(0);
+    fireEvent.change(reason, { target: { value: " Ghế hoạt động tốt " } });
+    fireEvent.click(confirm);
+    await waitFor(() => expect(writes()).toEqual([[API_ENDPOINTS.SEAT_INCIDENT_REJECT(10), { method: "PUT", body: JSON.stringify({ admin_note: "Ghế hoạt động tốt" }) }]]));
   });
-
-  it("confirms the capacity reduction before approval", async () => {
-    mount(true);
-    fireEvent.click(await screen.findByRole("button", { name: "Duyệt và khóa ghế" }));
-    expect(screen.getByText(/giảm sức chứa phòng đúng 1 ghế/)).toBeInTheDocument();
-    expect(posts()).toHaveLength(0);
-    fireEvent.click(screen.getByRole("button", { name: "Xác nhận" }));
-    await waitFor(() => expect(posts()).toHaveLength(1));
-    expect(JSON.parse(posts()[0][1]!.body as string)).toEqual({ action: "approve", note: "" });
-    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  it("keeps seats locked only after the admin confirms the review action", async () => {
+    const dialog = await openAdminAction("Xác nhận khóa");
+    expect(dialog.getByText(/Các ghế tiếp tục bị khóa/)).toBeVisible();
+    expect(writes()).toHaveLength(0);
+    fireEvent.click(dialog.getByRole("button", { name: "Xác nhận" }));
+    await waitFor(() => expect(writes()).toEqual([[API_ENDPOINTS.SEAT_INCIDENT_CONFIRM(10), { method: "PUT", body: JSON.stringify({ admin_note: "" }) }]]));
   });
 });
